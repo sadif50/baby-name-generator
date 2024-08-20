@@ -1,10 +1,19 @@
-<script setup>
-const options = reactive({
-  gender: "Boy",
-  popularity: "Trendy",
-  length: "Long",
+<script setup lang="ts">
+import { Gender, Popularity, Length, names } from "@/data";
+interface OptionsState {
+  gender: Gender;
+  popularity: Popularity;
+  length: Length;
+}
+const options: OptionsState = reactive({
+  gender: Gender.BOY,
+  popularity: Popularity.TRENDY,
+  length: Length.ALL,
 });
-const activeClass = (property, val) => {
+const activeClass = (
+  property: "gender" | "popularity" | "length",
+  val: Gender | Popularity | Length
+) => {
   return options[property] === val ? "option-active" : "";
 };
 </script>
@@ -19,16 +28,22 @@ const activeClass = (property, val) => {
         <div class="option-buttons">
           <button
             class="option option-left"
-            :class="activeClass('gender', 'Boy')"
+            :class="activeClass('gender', Gender.BOY)"
+            @click="options.gender = Gender.BOY"
           >
             Boy
           </button>
-          <button class="option" :class="activeClass('gender', 'Unisex')">
+          <button
+            class="option"
+            :class="activeClass('gender', Gender.UNISEX)"
+            @click="options.gender = Gender.UNISEX"
+          >
             Unisex
           </button>
           <button
             class="option option-right"
-            :class="activeClass('gender', 'Girl')"
+            :class="activeClass('gender', Gender.GIRL)"
+            @click="options.gender = Gender.GIRL"
           >
             Girl
           </button>
@@ -39,13 +54,15 @@ const activeClass = (property, val) => {
         <div class="option-buttons">
           <button
             class="option option-left"
-            :class="activeClass('popularity', 'Trendy')"
+            :class="activeClass('popularity', Popularity.TRENDY)"
+            @click="options.popularity = Popularity.TRENDY"
           >
             Trendy
           </button>
           <button
             class="option option-right"
-            :class="activeClass('popularity', 'Unique')"
+            :class="activeClass('popularity', Popularity.UNIQUE)"
+            @click="options.popularity = Popularity.UNIQUE"
           >
             Unique
           </button>
@@ -56,16 +73,22 @@ const activeClass = (property, val) => {
         <div class="option-buttons">
           <button
             class="option option-left"
-            :class="activeClass('length', 'Long')"
+            :class="activeClass('length', Length.LONG)"
+            @click="options.length = Length.LONG"
           >
             Long
           </button>
-          <button class="option" :class="activeClass('length', 'All')">
+          <button
+            class="option"
+            :class="activeClass('length', Length.ALL)"
+            @click="options.length = Length.ALL"
+          >
             All
           </button>
           <button
             class="option option-right"
-            :class="activeClass('length', 'Short')"
+            :class="activeClass('length', Length.SHORT)"
+            @click="options.length = Length.SHORT"
           >
             Short
           </button>
