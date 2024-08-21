@@ -10,6 +10,17 @@ const options: OptionsState = reactive({
   popularity: Popularity.TRENDY,
   length: Length.ALL,
 });
+const selectedNames = ref<String[]>([]);
+const computeSelectedNames = () => {
+  const filteredNames = names
+    .filter((name) => name.gender === options.gender)
+    .filter((name) => name.popularity === options.popularity)
+    .filter((name) => {
+      if (options.length === Length.ALL) return true;
+      else return name.length === options.length;
+    });
+  selectedNames.value = filteredNames.map((name) => name.name);
+};
 const activeClass = (
   property: "gender" | "popularity" | "length",
   val: Gender | Popularity | Length
@@ -94,7 +105,14 @@ const activeClass = (
           </button>
         </div>
       </div>
+      <button
+        class="option option-left-right option-active"
+        @click="computeSelectedNames"
+      >
+        Find Names
+      </button>
     </div>
+    {{ selectedNames }}
   </div>
 </template>
 
@@ -137,6 +155,10 @@ const activeClass = (
 }
 .option-right {
   border-radius: 0 1rem 1rem 0;
+}
+.option-left-right {
+  border-radius: 1rem;
+  margin-top: 2rem;
 }
 .option-active {
   background-color: rgb(249, 87, 89);
