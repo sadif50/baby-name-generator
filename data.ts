@@ -5,7 +5,16 @@ interface Name {
   popularity: Popularity;
   length: Length;
 }
-
+export interface optionArrayInt {
+  title: string;
+  category: Category;
+  buttons: Gender[] | Popularity[] | Length[];
+}
+export enum Category {
+  gender = "gender",
+  popularity = "popularity",
+  length = "length",
+}
 export enum Gender {
   GIRL = "Girl",
   BOY = "Boy",

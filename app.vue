@@ -1,5 +1,12 @@
 <script setup lang="ts">
-import { Gender, Popularity, Length, names } from "@/data";
+import {
+  Gender,
+  Popularity,
+  Length,
+  names,
+  type optionArrayInt,
+  Category,
+} from "@/data";
 interface OptionsState {
   gender: Gender;
   popularity: Popularity;
@@ -11,6 +18,25 @@ const options: OptionsState = reactive({
   length: Length.ALL,
 });
 const selectedNames = ref<String[]>([]);
+
+const optionsArray: optionArrayInt[] = [
+  {
+    title: "1) Choose a gender",
+    category: Category.gender,
+    buttons: [Gender.BOY, Gender.GIRL, Gender.UNISEX],
+  },
+  {
+    title: "2) Choose the name's popularity",
+    category: Category.popularity,
+    buttons: [Popularity.TRENDY, Popularity.UNIQUE],
+  },
+  {
+    title: "3) Choose name's length",
+    category: Category.length,
+    buttons: [Length.LONG, Length.SHORT, Length.ALL],
+  },
+];
+
 const computeSelectedNames = () => {
   const filteredNames = names
     .filter((name) => name.gender === options.gender)
@@ -21,12 +47,6 @@ const computeSelectedNames = () => {
     });
   selectedNames.value = filteredNames.map((name) => name.name);
 };
-const activeClass = (
-  property: "gender" | "popularity" | "length",
-  val: Gender | Popularity | Length
-) => {
-  return options[property] === val ? "option-active" : "";
-};
 </script>
 
 <template>
@@ -34,77 +54,12 @@ const activeClass = (
     <h1>Baby Name Generator</h1>
     <p>Choose your options and click the "Find Names" button bellow</p>
     <div class="options-container">
-      <div class="option-container">
-        <h4>1) Choose a gender</h4>
-        <div class="option-buttons">
-          <button
-            class="option option-left"
-            :class="activeClass('gender', Gender.BOY)"
-            @click="options.gender = Gender.BOY"
-          >
-            Boy
-          </button>
-          <button
-            class="option"
-            :class="activeClass('gender', Gender.UNISEX)"
-            @click="options.gender = Gender.UNISEX"
-          >
-            Unisex
-          </button>
-          <button
-            class="option option-right"
-            :class="activeClass('gender', Gender.GIRL)"
-            @click="options.gender = Gender.GIRL"
-          >
-            Girl
-          </button>
-        </div>
-      </div>
-      <div class="option-container">
-        <h4>2) Choose the name's popularity</h4>
-        <div class="option-buttons">
-          <button
-            class="option option-left"
-            :class="activeClass('popularity', Popularity.TRENDY)"
-            @click="options.popularity = Popularity.TRENDY"
-          >
-            Trendy
-          </button>
-          <button
-            class="option option-right"
-            :class="activeClass('popularity', Popularity.UNIQUE)"
-            @click="options.popularity = Popularity.UNIQUE"
-          >
-            Unique
-          </button>
-        </div>
-      </div>
-      <div class="option-container">
-        <h4>3) Choose name's length</h4>
-        <div class="option-buttons">
-          <button
-            class="option option-left"
-            :class="activeClass('length', Length.LONG)"
-            @click="options.length = Length.LONG"
-          >
-            Long
-          </button>
-          <button
-            class="option"
-            :class="activeClass('length', Length.ALL)"
-            @click="options.length = Length.ALL"
-          >
-            All
-          </button>
-          <button
-            class="option option-right"
-            :class="activeClass('length', Length.SHORT)"
-            @click="options.length = Length.SHORT"
-          >
-            Short
-          </button>
-        </div>
-      </div>
+      <Option
+        v-for="option in optionsArray"
+        :key="option.title"
+        :option="option"
+        :options="options"
+      />
       <button
         class="option option-left-right option-active"
         @click="computeSelectedNames"
@@ -141,9 +96,6 @@ const activeClass = (
   margin-top: 4rem;
   position: relative;
 }
-.option-container {
-  margin-bottom: 2rem;
-}
 .option {
   background: white;
   outline: 0.15rem solid rgb(249, 87, 89);
@@ -155,19 +107,9 @@ const activeClass = (
   cursor: pointer;
   font-weight: 200;
 }
-.option-left {
-  border-radius: 1rem 0 0 1rem;
-}
-.option-right {
-  border-radius: 0 1rem 1rem 0;
-}
 .option-left-right {
   border-radius: 1rem;
   margin-top: 2rem;
-}
-.option-active {
-  background-color: rgb(249, 87, 89);
-  color: white;
 }
 .card-container {
   display: flex;
