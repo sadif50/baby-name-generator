@@ -47,6 +47,12 @@ const computeSelectedNames = () => {
     });
   selectedNames.value = filteredNames.map((name) => name.name);
 };
+
+const removeName = (index: number) => {
+  const filteredArray = [...selectedNames.value];
+  filteredArray.splice(index, 1);
+  selectedNames.value = filteredArray;
+};
 </script>
 
 <template>
@@ -69,9 +75,11 @@ const computeSelectedNames = () => {
     </div>
     <div class="card-container">
       <CardName
-        v-for="name in selectedNames"
+        v-for="(name, index) in selectedNames"
         :key="name.toString()"
         :name="name.toString()"
+        :index="index"
+        @remove="() => removeName(index)"
       />
     </div>
   </div>

@@ -1,14 +1,20 @@
 <script setup lang="ts">
 interface nameProps {
   name: string;
+  index: number;
 }
 
 const props = defineProps<nameProps>();
+
+const emit = defineEmits(["remove"]);
+const removeName = () => {
+  emit("remove", props.index);
+};
 </script>
 <template>
   <div class="card">
     {{ name }}
-    <p>x</p>
+    <p @click="removeName">x</p>
   </div>
 </template>
 <style scoped>
